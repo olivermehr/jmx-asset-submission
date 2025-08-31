@@ -1,0 +1,44 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, asset_id, token_address, chain_id, twitter FROM asset_request",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "asset_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "token_address",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "chain_id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 4,
+        "name": "twitter",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "400eff6310db86addc02a702fc09a085a289fcd10667abdfc4dc38a0d3c7e522"
+}

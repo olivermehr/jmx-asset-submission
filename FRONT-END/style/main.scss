@@ -1,0 +1,283 @@
+@font-face {
+	font-family: "Rinse";
+	src: url("../fonts/rinse/Rinse.ttf") format("truetype");
+	font-weight: 500;
+}
+
+@font-face {
+	font-family: "New Spirit";
+	src: url("../fonts/new spirit/New Spirit Regular.otf") format("opentype");
+	font-weight: 500;
+}
+
+@font-face {
+	font-family: "New Spirit";
+	src: url("../fonts/new spirit/New Spirit Bold.otf") format("opentype");
+	font-weight: 700;
+}
+
+* {
+	font-family: "New Spirit";
+	font-weight: 500;
+	color: black;
+}
+
+.section {
+	width: 100%;
+	justify-items: center;
+}
+
+.container {
+	display: flex;
+	width: 1200px;
+	justify-items: center;
+	flex-direction: column;
+}
+
+.banner_div {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+
+}
+
+.banner_logo {
+	width: 40%;
+}
+
+.title {
+	font-family: "Rinse";
+	font-size: 52px;
+}
+
+.form_description {
+	font-family: "New Spirit";
+	width: 80%;
+	margin-top: 50px;
+	line-height: 150%;
+}
+
+.form_container {
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+	padding-top: 20px;
+	margin-top: 30px;
+	
+}
+
+.form_question {
+	margin-bottom: 20px;
+	font-size: 24px;
+}
+
+.form_entry {
+	display: flex;
+	flex-direction: column;
+	width: 80%;
+	height: 300px;
+}
+
+.button_div {
+	display: flex;
+	margin-top: 20px;
+	width: 200px;
+	justify-content: space-between;
+}
+
+.button_div_center {
+	display: flex;
+	margin-top: 20px;
+	width: 200px;
+	justify-content: center;
+	
+
+}
+
+select {
+	height: 50px;
+	font-size: 24px;
+	padding-left: 5px;
+	
+}
+
+.cg_image {
+	height: 75px;
+}
+
+input {
+	height: 50px;
+	font-size: 24px;
+	padding-left: 5px;
+}
+
+.error_message {
+	margin-top: 10px;
+	color: red;
+}
+
+.review_title {
+	text-align: center;
+	font-family: "Rinse";
+	font-size: 48px;
+	margin-bottom: 20px;
+}
+
+.review_row {
+	border-top: 2px solid black;
+	font-size: 24px;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	line-height: 180%;
+}
+
+button {
+	height:40px;
+	width: auto;
+	border-radius: 15px;
+	padding-left: 15px;
+	padding-right: 15px;
+
+}
+
+.response_div {
+	display: flex;
+	align-items: center;
+	margin-top: 30px;
+	margin-bottom: 50px;
+	justify-content: space-between;
+}
+
+.response_title {
+	font-size: 48px;
+	font-family: "Rinse";
+}
+
+.response_img {
+	width: 40px;
+	height: 40px;
+	margin-right: 30px;
+}
+
+.response_text {
+	width: 80%;
+	text-align: center;
+	line-height:150%;
+}
+
+.loading_div {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-size: 24px;
+
+}
+
+.loader {
+    width: 48px;
+    height: 48px;
+    border: 5px solid #000000;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+	margin-top: 30px;
+	margin-bottom: 50px;
+    }
+
+    @keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+    } 
+
+
+.login_div {
+	margin-top: 30px;
+	padding: 25px;
+	border-radius: 10px;
+	border-style: solid;
+	border-color: black;
+	align-items: center;
+	display: flex;
+	flex-direction: column;
+	
+}
+
+.login_container {
+	display: flex;
+	width: 1200px;
+	align-items: center;
+	justify-items: center;
+	flex-direction: column;
+}
+
+.login_fields {
+	margin-bottom: 10px;
+}
+
+.login_input {
+	margin-bottom: 10px;
+	padding-left: 5px;
+	padding-right: 5px;
+	
+}
+
+.login_button {
+	font-size: 20px;
+	background-color: green;
+	color: white;
+	margin-top: 10px;
+	margin-bottom: 10px;
+	width: 80%;
+}
+
+.login_button:hover {
+	background-color: lightgreen;
+	transition: 0.5s;
+}
+
+.login_error_message {
+	color: red;
+}
+
+th {
+	font-weight: bold;
+	border: 1px solid black;
+	
+}
+
+.delete_button {
+	color: red;
+	cursor: pointer;
+	font-weight: 900;
+	text-align: center;
+
+}
+
+.delete_button:hover {
+	opacity: 0.6;
+}
+
+tr {
+	height: 30px;
+}
+
+td {
+	text-align: center;
+	border-bottom: 1px solid black;
+	border-right: 1px solid black;;
+	border-left: 1px solid black;;
+	padding: 0px;
+	margin: 0px;
+}
+table{
+	border-spacing: 0px;
+	border-collapse: collapse;
+	font-size: 16px;
+}
