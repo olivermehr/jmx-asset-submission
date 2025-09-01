@@ -81,7 +81,7 @@ async fn main() {
                 .layer(
                     CorsLayer::new()
                         .allow_methods([Method::GET, Method::DELETE, Method::POST])
-                        .allow_origin("http://localhost/".parse::<HeaderValue>().unwrap())
+                        .allow_origin("https://form.jooce.xyz".parse::<HeaderValue>().unwrap())
                         .allow_credentials(true)
                         .allow_headers([AUTHORIZATION, CONTENT_TYPE]),
                 )

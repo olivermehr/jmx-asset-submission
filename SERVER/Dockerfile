@@ -17,7 +17,7 @@ RUN cargo chef cook --release --recipe-path recipe.json
 # Build application
 COPY . .
 RUN cargo build --release
-FROM debian:bookworm-slim
+FROM debian:stable-slim
 RUN apt-get update && apt-get install -y --no-install-recommends libssl-dev pkg-config ca-certificates && rm -rf /var/lib/apt/lists/*
 COPY --from=builder app/target/release/jmx_asset_checker ./
 COPY --from=builder /usr/local/cargo/bin/sqlx ./

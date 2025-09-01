@@ -30,7 +30,7 @@ pub async fn check_twitter_followers(
         Err(_) => Err(Error::TwitterRateLimit)?,
     };
     let follower_count = user.public_metrics.unwrap().followers_count;
-    if follower_count >= 50_000 {
+    if follower_count >= 20_000 {
         return Ok(true);
     }
     Ok(false)

@@ -1,0 +1,124 @@
+services:
+  api:
+    image: olivermehr/jmx-asset-submission:backend
+    expose:
+      - 8080
+    container_name: api
+    restart: unless-stopped
+    depends_on:
+      - create-database
+    environment:
+      - TWITTER_KEY_FILE=/run/secrets/twitter_key
+      - CG_KEY_FILE=/run/secrets/cg_key
+      - ZEROEX_KEY_FILE=/run/secrets/zeroex_key
+      - ETHEREUM_RPC_FILE=/run/secrets/ethereum_rpc
+      - AVALANCHE_RPC_FILE=/run/secrets/avalanche_rpc
+      - ARBITRUM_RPC_FILE=/run/secrets/arbitrum_rpc
+      - BASE_RPC_FILE=/run/secrets/base_rpc
+      - OPTIMISM_RPC_FILE=/run/secrets/optimism_rpc
+      - BINANCE_RPC_FILE=/run/secrets/binance_rpc
+      - SOLANA_RPC_FILE=/run/secrets/solana_rpc
+      - DATABASE_URL_FILE=/run/secrets/database_url
+      - ADMIN_PHC_FILE=/run/secrets/admin_phc
+      - JWT_KEY_FILE=/run/secrets/jwt_key
+      - ADMIN_PASSWORD_FILE=/run/secrets/admin_password
+      - SQLX_OFFLINE=true
+      
+    secrets:
+      - twitter_key
+      - cg_key
+      - zeroex_key
+      - ethereum_rpc
+      - avalanche_rpc
+      - arbitrum_rpc
+      - base_rpc 
+      - optimism_rpc
+      - binance_rpc
+      - solana_rpc
+      - database_url
+      - admin_phc
+      - jwt_key
+      - admin_password
+      
+
+  create-database:
+    image: olivermehr/jmx-asset-submission:backend
+    command: [ "./sqlx", "database", "create" ]
+    depends_on:
+      - database
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+    secrets:
+      - database_url
+  database:
+    image: postgres
+    restart: unless-stopped
+    container_name: database
+    environment:
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_DB=${POSTGRES_DB}
+    expose:
+      - 5432
+    volumes:
+      - pgdata:/var/lib/postgresql
+  frontend:
+    image: olivermehr/jmx-asset-submission:frontend
+    restart: unless-stopped
+    container_name: frontend
+    expose:
+      - 3000
+    depends_on:
+      - api
+  nginx:
+    image: nginx
+    container_name: nginx
+    depends_on:
+      - frontend
+    restart: unless-stopped
+    ports:
+      - 443:443
+      - 80:80
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - /etc/letsencrypt/live/form.jooce.xyz/fullchain.pem:/etc/letsencrypt/live/form.jooce.xyz/fullchain.pem
+      - /etc/letsencrypt/live/form.jooce.xyz/privkey.pem:/etc/letsencrypt/live/form.jooce.xyz/privkey.pem
+      - /etc/letsencrypt/options-ssl-nginx.conf:/etc/letsencrypt/options-ssl-nginx.conf
+      - /etc/letsencrypt/ssl-dhparams.pem:/etc/letsencrypt/ssl-dhparams.pem
+volumes:
+  pgdata:
+secrets:
+  twitter_key:
+    environment: TWITTER_KEY
+  cg_key:
+    environment: CG_KEY
+  zeroex_key:
+    environment: ZEROEX_KEY
+  ethereum_rpc:
+    environment: ETHEREUM_RPC
+  avalanche_rpc:
+    environment: AVALANCHE_RPC
+  arbitrum_rpc:
+    environment: ARBITRUM_RPC
+  base_rpc:
+    environment: BASE_RPC
+  optimism_rpc:
+    environment: OPTIMISM_RPC
+  binance_rpc:
+    environment: BINANCE_RPC
+  solana_rpc:
+    environment: SOLANA_RPC
+  database_url:
+    environment: DATABASE_URL
+  admin_phc:
+    environment: ADMIN_PHC
+  jwt_key:
+    environment: JWT_KEY
+  admin_password:
+    environment: ADMIN_PASSWORD
+
+  
+  
+  
+
+

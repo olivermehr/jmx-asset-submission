@@ -24,19 +24,13 @@ pub fn ResponseTable() -> impl IntoView {
     Effect::new(move || {
         let navigate_2 = navigate.clone();
         spawn_local(async move {
-            let request = RequestBuilder::new(
-                format!(
-                    "https://{}/api/assets",
-                    option_env!("BASE_DOMAIN").unwrap_or("localhost")
-                )
-                .as_str(),
-            )
-            .method(Method::GET)
-            .credentials(web_sys::RequestCredentials::Include)
-            .header("Content-Type", "application/json")
-            .send()
-            .await
-            .unwrap();
+            let request = RequestBuilder::new("/api/assets")
+                .method(Method::GET)
+                .credentials(web_sys::RequestCredentials::Include)
+                .header("Content-Type", "application/json")
+                .send()
+                .await
+                .unwrap();
 
             match request.status() {
                 200 => {
@@ -149,20 +143,14 @@ fn Delete(table_data: RwSignal<Vec<Asset>>, asset_id: String) -> impl IntoView {
         let asset_id_clone = asset_id.clone();
         spawn_local(async move {
             let asset_id_clone_2 = asset_id_clone.clone();
-            let request = RequestBuilder::new(
-                format!(
-                    "https://{}/api/asset",
-                    option_env!("BASE_DOMAIN").unwrap_or("localhost")
-                )
-                .as_str(),
-            )
-            .method(Method::DELETE)
-            .query([("assetId", asset_id_clone).clone()])
-            .credentials(web_sys::RequestCredentials::Include)
-            .header("Content-Type", "application/json")
-            .send()
-            .await
-            .unwrap();
+            let request = RequestBuilder::new("/api/asset")
+                .method(Method::DELETE)
+                .query([("assetId", asset_id_clone).clone()])
+                .credentials(web_sys::RequestCredentials::Include)
+                .header("Content-Type", "application/json")
+                .send()
+                .await
+                .unwrap();
             if request.status() == 200 {
                 table_data.update(|vec| {
                     let index = vec
@@ -193,6 +181,7 @@ fn select_block_explorer(address: &str, chain_id: i32) -> String {
         "https://optimistic.etherscan.io/token/".to_owned() + address,
     );
     map.insert(42161, "https://arbiscan.io/token/".to_owned() + address);
+    map.insert(0, "https://solscan.io/token/".to_owned() + address);
 
     match map.get(&chain_id) {
         Some(val) => val.to_owned(),

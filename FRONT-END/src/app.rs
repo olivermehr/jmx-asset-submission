@@ -510,6 +510,7 @@ fn ReviewFormState() -> impl IntoView {
 #[component]
 fn SubmitFormState() -> impl IntoView {
     let form_data = expect_context::<Store<FormData>>();
+
     spawn_local(call_api(form_data));
 
     view! {
@@ -567,25 +568,19 @@ fn SubmitFormState() -> impl IntoView {
 
 async fn call_api(data: Store<FormData>) {
     spawn_local(async move {
-        let request = RequestBuilder::new(
-            format!(
-                "https://{}/api/token-check",
-                option_env!("BASE_DOMAIN").unwrap_or("localhost")
-            )
-            .as_str(),
-        )
-        .method(Method::GET)
-        .query([("tokenAddress", data.get_untracked().token_addr)])
-        .query([("assetId", data.get_untracked().coingecko_id)])
-        .query([("twitter", data.get_untracked().twitter_username)])
-        .query([(
-            "chainId",
-            convert_string_to_chain_id(data.get_untracked().blockchain.as_str()).to_string(),
-        )])
-        .credentials(web_sys::RequestCredentials::Include)
-        .send()
-        .await
-        .unwrap();
+        let request = RequestBuilder::new("/api/token-check")
+            .method(Method::GET)
+            .query([("tokenAddress", data.get_untracked().token_addr)])
+            .query([("assetId", data.get_untracked().coingecko_id)])
+            .query([("twitter", data.get_untracked().twitter_username)])
+            .query([(
+                "chainId",
+                convert_string_to_chain_id(data.get_untracked().blockchain.as_str()).to_string(),
+            )])
+            .credentials(web_sys::RequestCredentials::Include)
+            .send()
+            .await
+            .unwrap();
         let json = request.json::<ApiResponse>().await.unwrap();
 
         match json.response.as_str() {

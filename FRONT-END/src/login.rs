@@ -38,17 +38,11 @@ pub fn login() -> impl IntoView {
     Effect::new(move || {
         let navigate_clone = navigate_3.clone();
         spawn_local(async move {
-            let request = RequestBuilder::new(
-                format!(
-                    "https://{}/api/check-auth",
-                    option_env!("BASE_DOMAIN").unwrap_or("localhost")
-                )
-                .as_str(),
-            )
-            .method(Method::GET)
-            .credentials(web_sys::RequestCredentials::Include)
-            .send()
-            .await;
+            let request = RequestBuilder::new("/api/check-auth")
+                .method(Method::GET)
+                .credentials(web_sys::RequestCredentials::Include)
+                .send()
+                .await;
 
             match request {
                 Ok(val) => {
@@ -139,20 +133,14 @@ async fn make_login_request(
     login_state: RwSignal<LogInState>,
     navigate: Rc<impl Fn(&str, NavigateOptions) + Clone>,
 ) {
-    let request = RequestBuilder::new(
-        format!(
-            "https://{}/api/login",
-            option_env!("BASE_DOMAIN").unwrap_or("localhost")
-        )
-        .as_str(),
-    )
-    .method(Method::POST)
-    .credentials(web_sys::RequestCredentials::Include)
-    .header("Content-Type", "application/json")
-    .json(&login_data.get_untracked())
-    .unwrap()
-    .send()
-    .await;
+    let request = RequestBuilder::new("/api/login")
+        .method(Method::POST)
+        .credentials(web_sys::RequestCredentials::Include)
+        .header("Content-Type", "application/json")
+        .json(&login_data.get_untracked())
+        .unwrap()
+        .send()
+        .await;
 
     match request {
         Ok(val) => {

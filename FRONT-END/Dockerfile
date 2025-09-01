@@ -21,7 +21,7 @@ COPY . .
 RUN cargo leptos build --release -vv
 
 
-FROM debian:bookworm-slim 
+FROM debian:stable-slim
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
 COPY --from=builder /app/target/site ./target/site
